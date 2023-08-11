@@ -18,3 +18,21 @@ This app is currently being developed as a [Progressive Web App (PWA) built on E
 
 # Stripe Integration
 Establish a [Stripe Connect](https://stripe.com/docs/connect) account to allow the mobile app to display the Stripe login web page. Use the API key of the Stripe Connect account to make calls to the [Stripe API](https://stripe.com/docs/api).
+
+# Testing
+[Jest](https://jestjs.io/) is a JavaScript unit testing framework that has been integrated into the Revenut app [via Expo](https://docs.expo.dev/develop/unit-testing/) so you can write and run unit tests using the following CLI command ```npm run test```:
+```cli
+revenut-app % npm run test
+
+> revenut-app@1.0.0 test
+> jest  --setupFiles dotenv/config
+
+ PASS  utils/api.test.ts
+  ✓ api accessible and running (3727 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        4.225 s
+Ran all test suites.
+```
