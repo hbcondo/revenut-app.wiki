@@ -19,6 +19,13 @@ This app is currently being developed as a [Progressive Web App (PWA) built on E
 # Stripe Integration
 Establish a [Stripe Connect](https://stripe.com/docs/connect) account to allow the mobile app to display the Stripe login web page. Use the API key of the Stripe Connect account to make calls to the [Stripe API](https://stripe.com/docs/api).
 
+#  Metrics
+Revenut calculates an end-of-month (EOM) forecast with these steps executed via multiprocess-based parallelism [using a pool of workers](https://docs.python.org/3/library/multiprocessing.html#using-a-pool-of-workers):
+1. Retrieve a list of charges for the requested account and sum the amounts for all records that have not been disputed or refunded as both of these result in withdrawals
+2. Retrieve a list of subscriptions for the requested account and:
+    - Attempt to get new subscriptions that are still in the trial phase for the current month by adding the amounts for all subscriptions that have a status of `trialing` and their `current_period_end` is less than or equal to the current end of month date
+    - Attempt to get active subscriptions that haven't been invoiced yet by current month end by adding the amounts for all subscriptions that have a status of `active` (payment should have been successful before) and their `current_period_end` is also less than or equal to the current end of month date
+
 # Testing
 [Jest](https://jestjs.io/) is a JavaScript unit testing framework that has been integrated into the Revenut app [via Expo](https://docs.expo.dev/develop/unit-testing/) so you can write and run unit tests using the following CLI command ```npm run test```:
 ```cli
