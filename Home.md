@@ -19,6 +19,12 @@ This app is currently being developed as a [Progressive Web App (PWA) built on E
 # Stripe Integration
 Establish a [Stripe Connect](https://stripe.com/docs/connect) account to allow the mobile app to display the Stripe login web page. Use the API key of the Stripe Connect account to make calls to the [Stripe API](https://stripe.com/docs/api).
 
+# Storage
+If Authentication is successful, Revenut will save the `stripe_user_id` to the device's local storage via an [asynchronous, unencrypted, persistent, key-value storage API](https://docs.expo.dev/versions/latest/sdk/async-storage/) compatible with Android, iOS and Web platforms. When Revenut is accessed again, the app will retrieve this value from storage and not require logging into Stripe again.
+
+> [!NOTE]
+> To remove `stripe_user_id` from the device, you can clear the app's data through your device's settings or click the **Logout** button within the app. This will call [Stripe's revoke endpoint](https://stripe.com/docs/connect/oauth-reference#post-deauthorize) so the Stripe account is no longer accessible by Revenut.
+
 #  Metrics
 Revenut calculates an end-of-month (EOM) forecast with these steps executed via multiprocess-based parallelism [using a pool of workers](https://docs.python.org/3/library/multiprocessing.html#using-a-pool-of-workers):
 1. Retrieve a list of charges for the requested account and sum the amounts for all records that have not been disputed or refunded as both of these result in withdrawals
