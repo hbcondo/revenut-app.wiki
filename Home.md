@@ -17,7 +17,14 @@ This app is currently being developed as a [Progressive Web App (PWA) built on E
    ```
 
 # Stripe Integration
-Establish a [Stripe Connect](https://stripe.com/docs/connect) account to allow the mobile app to display the Stripe login web page. Use the API key of the Stripe Connect account to make calls to the [Stripe API](https://stripe.com/docs/api).
+Establish a [Stripe Connect](https://stripe.com/docs/connect) account to display Stripe's login web page embedded in your app. Populate the app's [`.env`](https://github.com/hbcondo/revenut-app/blob/26564f9da73bd8859bf20c808e604b2bf3f664f0/.env.example) file with your client ID and Stripe's authorization URL. 
+
+When performing an authentication request, a [`read_write`](https://github.com/hbcondo/revenut-app/blob/26564f9da73bd8859bf20c808e604b2bf3f664f0/components/Authentication.tsx#L44) scope is used to generate a file link for rendering the account's logo. Otherwise, a `read-only` scope can be used but requires Stripe support to enable it on your Stripe account:
+
+![image](https://github.com/hbcondo/revenut-app/assets/306958/0642ecea-9e75-4493-8efa-beb475c3b285)
+
+
+
 
 # Storage
 If Authentication is successful, Revenut will save the `stripe_user_id` to the device's local storage via an [asynchronous, unencrypted, persistent, key-value storage API](https://docs.expo.dev/versions/latest/sdk/async-storage/) compatible with Android, iOS and Web platforms. When Revenut is accessed again, the app will retrieve this value from storage and not require logging into Stripe again.
