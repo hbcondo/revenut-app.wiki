@@ -21,9 +21,7 @@ Establish a [Stripe Connect](https://stripe.com/docs/connect) account to display
 
 When performing an authentication request, a [`read_write`](https://github.com/hbcondo/revenut-app/blob/26564f9da73bd8859bf20c808e604b2bf3f664f0/components/Authentication.tsx#L44) scope is used to generate a file link for rendering the account's logo. Otherwise, a `read-only` scope can be used but requires Stripe support to enable it on your Stripe account:
 
-![image](https://github.com/hbcondo/revenut-app/assets/306958/0642ecea-9e75-4493-8efa-beb475c3b285)
-
-
+![image](https://github.com/hbcondo/revenut-app/blob/5303068fa2251f16438109c55d2783652fd18dab/docs/assets/Revenut-Screenshot-Stripe-Scope.png)
 
 
 # Storage
